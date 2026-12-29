@@ -34,8 +34,18 @@
   async function renderPlan(userId) {
     const bar = document.querySelector('[data-navi-auth]');
     if (!bar) return;
-    let seal = bar.querySelector('[data-navi-plan]');
+    // Remove selos duplicados de eventos simultâneos e cria o selo já,
+    // antes da consulta, para eventos seguintes reutilizarem o mesmo.
+    const seals = bar.querySelectorAll('[data-navi-plan]');
+    seals.forEach((extra, index) => { if (index > 0) extra.remove(); });
+    let seal = seals[0] || null;
     if (!userId || !client()) { if (seal) seal.remove(); return; }
+    if (!seal) {
+      seal = document.createElement('span');
+      seal.setAttribute('data-navi-plan', '');
+      seal.setAttribute('aria-live', 'polite');
+      bar.appendChild(seal);
+    }
     try {
       const { data, error } = await client()
         .from('navi_licenses')
@@ -44,12 +54,6 @@
         .order('validade', { ascending: false })
         .limit(1);
       if (error) { if (seal) seal.remove(); return; } // tabela ainda não existe
-      if (!seal) {
-        seal = document.createElement('span');
-        seal.setAttribute('data-navi-plan', '');
-        seal.setAttribute('aria-live', 'polite');
-        bar.appendChild(seal);
-      }
       const license = Array.isArray(data) && data.length ? data[0] : null;
       if (!license) { seal.textContent = 'Plano: gratuito'; return; }
       const until = license.validade ? new Date(license.validade) : null;
