@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [oportunidades, feature/navi-2.0-value-platform, feature/navi-intelligence-engine-v1, feature/navi-intelligence-v4]
   push:
-    branches: [feature/navi-platform-foundation-v1, feature/navi-intelligence-v4]
+    branches: [oportunidades, feature/navi-platform-foundation-v1, feature/navi-intelligence-v4]
 permissions:
   contents: read
 jobs:
