@@ -1,4 +1,4 @@
-# NAVI Intelligence Engine — QA manual v1
+# NAVI Intelligence Engine v4.1.0 — QA manual
 
 ## Escopo
 Validar o protótipo local de avaliação por critérios, evidências, KPIs, ações e exportação. Não é teste de integração corporativa nem auditoria de segurança.
