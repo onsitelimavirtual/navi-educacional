@@ -8,8 +8,8 @@ const studio = readFileSync('studio/index.html', 'utf8');
 const apps = readFileSync('apps/index.html', 'utf8');
 const cyber = readFileSync('cyber/index.html', 'utf8');
 const studioMigration = readFileSync('supabase/migrations/202612180002_navi_projects_allow_studio.sql', 'utf8');
-assert.match(home, /NAVI v4\.0 · Homologação/, 'homologation footer must display NAVI v4.0');
-assert.doesNotMatch(home, /NAVI v3\.0 · Integração/, 'homologation footer must not retain the v3.0 label');
+assert.match(home, /NAVI v4\.1\.0/, 'footer must display NAVI v4.1.0');
+assert.doesNotMatch(home, /NAVI v[34]\.0/, 'footer must not retain an old version label');
 assert.match(home, /class="footer-links"/, 'footer links must use responsive grouped layout');
 assert.match(studioMigration, /'studio'/, 'database constraint must permit Studio lab rows');
 assert.match(studio, /from\('navi_projects'\)\.select/, 'Studio must load projects remotely');
@@ -90,4 +90,39 @@ assert.match(home, /navi-auth-changed/, 'portfolio must refresh when authenticat
 assert.match(home, /if\(!uid\|\|!client\)/, 'remote writes must require authenticated identity and Supabase client');
 assert.match(home, /Não foi possível sincronizar os projetos/, 'sync failures must be visible');
 assert.match(auth, /window\.NAVI_AUTH_USER_ID = user\?\.id \|\| null/, 'auth module must publish authenticated user ID');
+
+const piloto = readFileSync('piloto.html', 'utf8');
+const platform = readFileSync('assets/navi-platform.js', 'utf8');
+for (const [name, page] of [['home', home], ['apps', apps], ['cyber', cyber], ['studio', studio], ['intelligence', html], ['piloto', piloto]]) {
+  assert.match(page, /Content-Security-Policy/, name + ' must carry CSP');
+  assert.match(page, /contato@limavirtual\.com\.br/, name + ' must show official contact');
+  assert.doesNotMatch(page, /onsite\.limavirtual@gmail\.com/, name + ' must not show old contact');
+  assert.match(page, /supabase-js@2\.121\.0/, name + ' must pin supabase-js');
+  assert.match(page, /navi-platform\.js/, name + ' must register the platform layer');
+}
+assert.match(home, /builder-feedback/, 'Web generator must show visible validation');
+assert.match(apps, /apps-feedback/, 'Apps must show visible validation');
+assert.match(piloto, /Piloto assistido|piloto assistido/, 'piloto page must present the assisted pilot');
+assert.doesNotMatch(piloto, /pay\.kiwify|R\$\s*\d/, 'piloto page must not invent price or checkout');
+assert.match(platform, /navi_licenses/, 'platform layer must read licenses with fallback');
+assert.match(platform, /navi_register_visit/, 'platform layer must use the visit counter RPC with fallback');
+
+
+const tutoriais = readFileSync('tutoriais/index.html', 'utf8');
+const qa = readFileSync('qa/index.html', 'utf8');
+const termos = readFileSync('termos.html', 'utf8');
+const privacidade = readFileSync('privacidade.html', 'utf8');
+const manifest = readFileSync('manifest.webmanifest', 'utf8');
+const publicPages = [['home', home], ['apps', apps], ['cyber', cyber], ['studio', studio], ['intelligence', html], ['piloto', piloto], ['tutoriais', tutoriais], ['qa', qa], ['termos', termos], ['privacidade', privacidade]];
+for (const [name, page] of publicPages) {
+  assert.match(page, /v4\.1\.0/, name + ' must display the main version v4.1.0');
+  assert.doesNotMatch(page, /Studio 2\.0|plataforma NAVI 3\.0|NAVI v[34]\.0|protótipo local demonstrativo/, name + ' must not display a divergent version seal');
+}
+assert.match(studio, /NAVI Quality Engine v4\.1\.0/, 'Quality Engine must carry the main version');
+assert.match(studio, /NAVI QA Lab v4\.1\.0/, 'QA Lab must carry the main version');
+assert.match(studio, /version:'4\.1\.0'/, 'Studio export must carry version 4.1.0');
+assert.doesNotMatch(studio, /version:'3\.0'/, 'Studio export must not retain version 3.0');
+assert.match(platform, /const NAVI_VERSION = '4\.1\.0'/, 'platform layer must hold the single version constant');
+assert.match(manifest, /NAVI v4\.1\.0/, 'PWA manifest must carry the main version');
+
 console.log('NAVI automated regression: PASS — assessment scoring, evidence review, remote CRUD across Web, Apps, Studio and Cyber, account scoping, migration and sync error handling.');
