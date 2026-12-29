@@ -1,4 +1,4 @@
-# NAVI Studio 2.0 — roteiro de QA manual
+# NAVI Studio v4.1.0 — roteiro de QA manual
 
 Este roteiro distingue inspeção estática de testes de execução. Marcar um caso como aprovado somente após executá-lo no navegador e registrar evidência.
 
