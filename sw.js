@@ -1,7 +1,7 @@
 // NAVI v4.1.0 — service worker network-first.
 // HTML e scripts vêm sempre da rede (cache é só fallback offline), para o
 // celular nunca ficar preso numa versão antiga após uma publicação.
-const CACHE = 'navi-v4.1.0-r2';
+const CACHE = 'navi-v4.1.0-r3';
 const CORE = [
   './',
   './index.html',
